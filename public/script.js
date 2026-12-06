@@ -56,3 +56,16 @@ contactForm.addEventListener("submit", async (event) => {
     submitButton.innerHTML = "Send the signal <span>↗</span>";
   }
 });
+
+
+const inboxStatus = document.getElementById("inbox-status");
+const messageStream = new EventSource("/message-events");
+messageStream.onopen = () => {
+  if (inboxStatus) inboxStatus.textContent = "● Live inbox connected";
+};
+messageStream.onerror = () => {
+  if (inboxStatus) inboxStatus.textContent = "○ Live inbox reconnecting...";
+};
+messageStream.onmessage = () => {
+  if (inboxStatus) inboxStatus.textContent = "● Message received in real time";
+};
