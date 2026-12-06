@@ -1,34 +1,58 @@
 const contactForm = document.getElementById("contact-form");
 const responseMessage = document.getElementById("response-message");
 const submitButton = document.getElementById("submit-button");
+const messageInput = document.getElementById("message");
+const messageCount = document.getElementById("message-count");
 
 document.querySelectorAll("[data-reveal]").forEach((element) => {
   requestAnimationFrame(() => element.classList.add("visible"));
 });
 
+function setResponse(message, type) {
+  responseMessage.textContent = message;
+  responseMessage.dataset.type = type;
+}
+
+function updateCount() {
+  messageCount.textContent = messageInput.value.length + " / 1000";
+}
+
+messageInput.addEventListener("input", updateCount);
+updateCount();
+
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const formData = new FormData(contactForm);
+
+  if (!contactForm.checkValidity()) {
+    contactForm.reportValidity();
+    setResponse("Please check the highlighted fields.", "error");
+    return;
+  }
+
+  const data = Object.fromEntries(new FormData(contactForm).entries());
   submitButton.disabled = true;
-  responseMessage.textContent = "Sending your signal...";
+  submitButton.classList.add("is-loading");
+  submitButton.innerHTML = "Sending <span>•••</span>";
+  setResponse("Sending your signal...", "loading");
+
   try {
     const response = await fetch("/send-message", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: formData.get("name"),
-        email: formData.get("email"),
-        message: formData.get("message")
-      })
+      body: JSON.stringify(data)
     });
     const result = await response.json();
-    responseMessage.textContent = result.message || "Message received.";
-    responseMessage.style.color = response.ok ? "#82e9ff" : "#ff9d9d";
-    if (response.ok) contactForm.reset();
-  } catch {
-    responseMessage.textContent = "The server is offline. Please try again.";
-    responseMessage.style.color = "#ff9d9d";
+    if (!response.ok) throw new Error(result.message || "Please check your details.");
+    setResponse(result.message, "success");
+    contactForm.classList.add("sent");
+    contactForm.reset();
+    updateCount();
+  } catch (error) {
+    setResponse(error.message || "The server is offline. Please try again.", "error");
+    contactForm.classList.remove("sent");
   } finally {
     submitButton.disabled = false;
+    submitButton.classList.remove("is-loading");
+    submitButton.innerHTML = "Send the signal <span>↗</span>";
   }
 });
