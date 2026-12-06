@@ -29,24 +29,22 @@
         <div class="art-label">AVAILABLE<br>FOR GOOD WORK</div>
       </div>
     </section>
-
     <section class="section container two-up" id="about">
       <div><p class="eyebrow">01 / THE PERSON</p><h2>Good software<br><i>feels obvious.</i></h2></div>
       <div class="section-copy"><p>I’m a Software Engineering graduate from Bule Hora University with a love for the space between product thinking and clean implementation.</p><p>My best work starts with listening, then becomes a thoughtful interface, a dependable API, and a detail that makes someone’s day easier.</p><div class="signature">Dawit Obsa Kenea <span>✳</span></div></div>
     </section>
-
     <section class="section skills-section" id="skills">
       <div class="container"><div class="section-top"><div><p class="eyebrow">02 / THE TOOLKIT</p><h2>Built to <i>move.</i></h2></div><p class="section-note">A practical stack for turning ideas into products that hold up in the real world.</p></div>
         <div class="skill-grid"><div class="skill-feature"><span class="skill-index">A</span><h3>Interface</h3><p>HTML · CSS · JavaScript<br>React · Next.js · TypeScript</p></div><div class="skill-feature"><span class="skill-index">B</span><h3>Systems</h3><p>Node.js · Express<br>MongoDB · MySQL · REST APIs</p></div><div class="skill-feature"><span class="skill-index">C</span><h3>Workflow</h3><p>Git & GitHub · Responsive design<br>Accessibility · Product thinking</p></div></div>
       </div>
     </section>
-
     <section class="section container contact-section" id="contact">
-      <div class="contact-intro"><p class="eyebrow">03 / YOUR TURN</p><h2>Have a good<br><i>question?</i></h2><p>Tell me what you’re building, learning, or wondering about. The Express server is listening.</p></div>
-      <form id="contact-form" class="contact-form">
-        <label>Name<input name="name" type="text" placeholder="Your name" required></label>
-        <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
-        <label>Message<textarea name="message" rows="4" placeholder="A few words about your idea..." required></textarea></label>
+      <div class="contact-intro"><p class="eyebrow">03 / YOUR TURN</p><h2>Have a good<br><i>question?</i></h2><p>Tell me what you’re building, learning, or wondering about. The Express server is listening.</p><div class="contact-promise"><span>✓</span> Replies are handled with care</div><div class="contact-promise"><span>✓</span> No spam, just a real response</div></div>
+      <form id="contact-form" class="contact-form" novalidate>
+        <label for="name">Name<input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" minlength="2" maxlength="80" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="160" required></label>
+        <label for="message">Message<textarea id="message" name="message" rows="5" placeholder="A few words about your idea..." minlength="10" maxlength="1000" required></textarea><span class="form-meta"><span>Minimum 10 characters</span><span id="message-count">0 / 1000</span></span></label>
+        <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <button id="submit-button" class="button primary" type="submit">Send the signal <span>↗</span></button>
         <p id="response-message" class="response-message" role="status" aria-live="polite"></p>
       </form>
