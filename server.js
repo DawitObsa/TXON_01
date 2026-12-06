@@ -10,6 +10,14 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: true, limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
+app.get("/send-message", (_req, res) => {
+  res.status(405).json({
+    success: false,
+    message: "This endpoint accepts POST requests from the contact form.",
+    method: "POST"
+  });
+});
+
 app.post("/send-message", (req, res) => {
   const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
   const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
