@@ -1,14 +1,32 @@
 const express = require("express");
+const fs = require("fs/promises");
 const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const messagesFile = path.join(__dirname, "data", "messages.json");
+const messageClients = new Set();
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: true, limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/message-events", (req, res) => {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.flushHeaders();
+  res.write("retry: 5000\\n\\n");
+  messageClients.add(res);
+  req.on("close", () => messageClients.delete(res));
+});
+
+function broadcastMessage(message) {
+  const payload = "data: " + JSON.stringify(message) + "\\n\\n";
+  for (const client of messageClients) client.write(payload);
+}
 
 app.get("/send-message", (_req, res) => {
   res.status(405).json({
