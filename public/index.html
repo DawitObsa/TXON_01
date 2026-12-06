@@ -1,92 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dawit Obsa Kenea - Full Stack Developer portfolio">
-  <title>Dawit Obsa | Full Stack Developer</title>
+  <meta name="description" content="Dawit Obsa Kenea — full stack developer portfolio">
+  <title>Dawit Obsa — Full Stack Developer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="noise"></div>
   <header class="site-header">
-    <nav class="navbar container" aria-label="Main navigation">
-      <a class="logo" href="#home">Dawit<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="logo" href="#home"><span>DO</span> / DEV</a>
+      <div class="nav-links"><a href="#about">About</a><a href="#skills">Toolkit</a><a class="nav-cta" href="#contact">Let's talk <b>↗</b></a></div>
     </nav>
   </header>
-
   <main>
-    <section class="hero" id="home">
-      <div class="container hero-content">
-        <p class="eyebrow">HELLO, I'M</p>
-        <h1>Dawit Obsa Kenea</h1>
-        <h2>Full Stack Developer</h2>
-        <p class="hero-description">
-          I build responsive websites and practical applications using modern web technologies.
-        </p>
-        <a class="button button-primary" href="#contact">Contact Me</a>
+    <section class="hero container" id="home">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">SOFTWARE ENGINEER · NAIROBI / REMOTE</p>
+        <h1>Digital products with <i>signal.</i></h1>
+        <p class="lead">I’m Dawit Obsa Kenea — a full stack developer who turns complex ideas into clear, fast, and useful web experiences.</p>
+        <div class="hero-actions"><a class="button primary" href="#contact">Start a conversation <span>↗</span></a><a class="text-link" href="#skills">Explore the toolkit ↓</a></div>
+      </div>
+      <div class="hero-art" data-reveal>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="code-card"><span class="code-dim">01</span><span><b>const</b> builder = <em>"curious"</em>;</span><span><b>return</b> builder.<strong>ship</strong>();</span></div>
+        <div class="art-label">AVAILABLE<br>FOR GOOD WORK</div>
       </div>
     </section>
 
-    <section class="section container" id="about">
-      <p class="eyebrow">GET TO KNOW ME</p>
-      <h2>About Me</h2>
-      <p class="section-copy">
-        I am a Software Engineering graduate from Bule Hora University with an interest in
-        full-stack web development. I enjoy building useful applications, solving problems,
-        and continuously learning new technologies.
-      </p>
+    <section class="section container two-up" id="about">
+      <div><p class="eyebrow">01 / THE PERSON</p><h2>Good software<br><i>feels obvious.</i></h2></div>
+      <div class="section-copy"><p>I’m a Software Engineering graduate from Bule Hora University with a love for the space between product thinking and clean implementation.</p><p>My best work starts with listening, then becomes a thoughtful interface, a dependable API, and a detail that makes someone’s day easier.</p><div class="signature">Dawit Obsa Kenea <span>✳</span></div></div>
     </section>
 
     <section class="section skills-section" id="skills">
-      <div class="container">
-        <p class="eyebrow">WHAT I WORK WITH</p>
-        <h2>My Skills</h2>
-        <div class="skills-grid">
-          <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-          <span>TypeScript</span><span>React.js</span><span>Next.js</span>
-          <span>Node.js</span><span>Express.js</span><span>MongoDB</span>
-          <span>MySQL</span><span>Java</span><span>Git &amp; GitHub</span>
-        </div>
+      <div class="container"><div class="section-top"><div><p class="eyebrow">02 / THE TOOLKIT</p><h2>Built to <i>move.</i></h2></div><p class="section-note">A practical stack for turning ideas into products that hold up in the real world.</p></div>
+        <div class="skill-grid"><div class="skill-feature"><span class="skill-index">A</span><h3>Interface</h3><p>HTML · CSS · JavaScript<br>React · Next.js · TypeScript</p></div><div class="skill-feature"><span class="skill-index">B</span><h3>Systems</h3><p>Node.js · Express<br>MongoDB · MySQL · REST APIs</p></div><div class="skill-feature"><span class="skill-index">C</span><h3>Workflow</h3><p>Git & GitHub · Responsive design<br>Accessibility · Product thinking</p></div></div>
       </div>
     </section>
 
-    <section class="section container" id="contact">
-      <p class="eyebrow">LET'S CONNECT</p>
-      <h2>Contact Me</h2>
-      <p class="section-copy">Have a project or opportunity? Send me a message.</p>
-
+    <section class="section container contact-section" id="contact">
+      <div class="contact-intro"><p class="eyebrow">03 / YOUR TURN</p><h2>Have a good<br><i>question?</i></h2><p>Tell me what you’re building, learning, or wondering about. The Express server is listening.</p></div>
       <form id="contact-form" class="contact-form">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" placeholder="Your name" required>
-
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" required>
-
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
-
-        <button class="button button-dark" type="submit" id="submit-button">Send Message</button>
+        <label>Name<input name="name" type="text" placeholder="Your name" required></label>
+        <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+        <label>Message<textarea name="message" rows="4" placeholder="A few words about your idea..." required></textarea></label>
+        <button id="submit-button" class="button primary" type="submit">Send the signal <span>↗</span></button>
         <p id="response-message" class="response-message" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>&copy; 2026 Dawit Obsa Kenea. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="https://github.com/DawitObsa" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/dawit-obsa-362453438" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://dawit-portfolio-3qf.pages.dev/" target="_blank" rel="noreferrer">Portfolio</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="footer"><div class="container"><span>© 2026 DAWIT OBSA KENEA</span><div><a href="https://github.com/DawitObsa" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/dawit-obsa-362453438" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
