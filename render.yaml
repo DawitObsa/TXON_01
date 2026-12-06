@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: txon-01-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
