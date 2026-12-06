@@ -1,0 +1,20 @@
+{
+  "name": "txon-task-01",
+  "version": "1.0.0",
+  "description": "TXON Full Stack Development Internship - Week 01 portfolio with Express contact handler",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "txon",
+    "portfolio",
+    "express",
+    "nodejs"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
