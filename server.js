@@ -3,39 +3,41 @@ const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Parse incoming JSON and HTML form data.
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-// Serve the portfolio files from the public folder.
+app.disable("x-powered-by");
+app.use(express.json({ limit: "20kb" }));
+app.use(express.urlencoded({ extended: true, limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// Receive contact messages from the portfolio form.
 app.post("/send-message", (req, res) => {
-  const { name, email, message } = req.body;
+  const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+  const website = typeof req.body?.website === "string" ? req.body.website.trim() : "";
 
-  if (
-    typeof name !== "string" || !name.trim() ||
-    typeof email !== "string" || !email.trim() ||
-    typeof message !== "string" || !message.trim()
-  ) {
-    return res.status(400).json({
-      success: false,
-      message: "Please complete all fields."
-    });
+  // Quietly accept honeypot submissions without logging them.
+  if (website) return res.status(201).json({ success: true, message: "Message Received!" });
+
+  if (name.length < 2 || name.length > 80) {
+    return res.status(400).json({ success: false, message: "Please enter a name between 2 and 80 characters." });
+  }
+  if (!emailPattern.test(email) || email.length > 160) {
+    return res.status(400).json({ success: false, message: "Please enter a valid email address." });
+  }
+  if (message.length < 10 || message.length > 1000) {
+    return res.status(400).json({ success: false, message: "Your message should be between 10 and 1,000 characters." });
   }
 
-  // For this beginner task, display the message in the server terminal.
   console.log("\nNew contact message received:");
-  console.log({ name: name.trim(), email: email.trim(), message: message.trim() });
+  console.log({ name, email, message, receivedAt: new Date().toISOString() });
 
-  return res.status(200).json({
+  return res.status(201).json({
     success: true,
-    message: "Message Received! Thank you for contacting me."
+    message: "Message received — I’ll get back to you soon."
   });
 });
 
 app.listen(PORT, () => {
-  console.log(`Portfolio server is running at http://localhost:${PORT}`);
+  console.log("Portfolio server is running at http://localhost:" + PORT);
 });
