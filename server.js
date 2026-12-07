@@ -78,14 +78,24 @@ app.post("/send-message", async (req, res) => {
   if (message.length < 10 || message.length > 1000) {
     return res.status(400).json({ success: false, message: "Your message should be between 10 and 1,000 characters." });
   }
-  if (!mailer) {
-    return res.status(503).json({
-      success: false,
-      message: "Email delivery is not configured yet. Please try again shortly."
-    });
-  }
-
   const entry = { name, email, message, receivedAt: new Date().toISOString(), deliveryStatus: "pending" };
+
+  if (!mailer) {
+    entry.deliveryStatus = "logged";
+    try {
+      await saveMessage(entry);
+      broadcastMessage(entry);
+      console.log("Contact message logged locally; SMTP is not configured yet:", { name, email, message });
+      return res.status(201).json({
+        success: true,
+        emailDelivered: false,
+        message: "Message received successfully. Email delivery will activate when SMTP is configured."
+      });
+    } catch (error) {
+      console.error("Could not save contact message:", error.message);
+      return res.status(500).json({ success: false, message: "The message could not be saved. Please try again." });
+    }
+  }
   try {
     await mailer.sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER,
